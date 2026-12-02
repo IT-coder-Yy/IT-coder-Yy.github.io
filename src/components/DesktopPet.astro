@@ -1,0 +1,103 @@
+---
+import '../styles/desktop-pet.css';
+import { PET_ACTION_GROUPS, PET_ACTIONS } from '../data/pet-actions';
+
+interface Props {
+  locale: 'zh' | 'en';
+}
+
+const { locale } = Astro.props;
+const en = locale === 'en';
+---
+
+<aside
+  id="desktop-pet"
+  class="desktop-pet"
+  data-desktop-pet
+  transition:persist="site-pet"
+  hidden
+>
+  <div class="pet-dock" data-pet-dock>
+    <button
+      type="button"
+      class="pet-stage"
+      data-pet-stage
+      aria-haspopup="menu"
+      aria-expanded="false"
+      aria-controls="pet-context-menu"
+      aria-label={en
+        ? 'Desktop pet: click for a random reaction, drag to move, right-click or long-press for actions'
+        : '桌面宠物：左键点击随机互动，按住拖动位置，右键或长按选择动作'}
+    >
+      <span class="pet-media" data-pet-media aria-hidden="true"></span>
+      <span class="pet-status" data-pet-status role="status" aria-live="polite" hidden></span>
+    </button>
+  </div>
+
+  <div
+    id="pet-context-menu"
+    class="pet-menu"
+    data-pet-menu
+    role="menu"
+    aria-label={en ? 'Desktop pet actions' : '桌面宠物动作菜单'}
+    hidden
+  >
+    <div class="pet-menu-head">
+      <strong class="pet-menu-title" data-pet-i18n="menuTitle">{en ? 'Desktop Pet' : '桌面宠物'}</strong>
+      <span class="pet-menu-current" data-pet-current>{en ? PET_ACTIONS.idle.labelEn : PET_ACTIONS.idle.labelZh}</span>
+    </div>
+
+    <div class="pet-menu-quick" role="group" aria-label={en ? 'Quick actions' : '快捷操作'}>
+      <button type="button" class="pet-quick-btn" data-pet-random role="menuitem">
+        <span data-pet-i18n="random">{en ? 'Random' : '随机动作'}</span>
+      </button>
+      <button type="button" class="pet-quick-btn" data-pet-reset role="menuitem">
+        <span data-pet-i18n="reset">{en ? 'Reset' : '回右下角'}</span>
+      </button>
+      <button type="button" class="pet-quick-btn pet-quick-btn-muted" data-pet-hide role="menuitem">
+        <span data-pet-i18n="hide">{en ? 'Hide' : '隐藏角色'}</span>
+      </button>
+    </div>
+
+    <div class="pet-menu-body" data-pet-menu-body>
+      {PET_ACTION_GROUPS.map((group) => (
+        <section class="pet-menu-group" data-pet-group={group.id}>
+          <h3 class="pet-menu-group-title" data-pet-group-title={group.id}>
+            {en ? group.labelEn : group.labelZh}
+          </h3>
+          <div class="pet-menu-grid">
+            {group.actions.map((actionId) => {
+              const action = PET_ACTIONS[actionId];
+              return (
+                <button
+                  type="button"
+                  class="pet-action-btn"
+                  role="menuitemradio"
+                  aria-checked={actionId === 'idle' ? 'true' : 'false'}
+                  data-pet-action={actionId}
+                >
+                  {en ? action.labelEn : action.labelZh}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="pet-restore"
+    data-pet-restore
+    aria-label={en ? 'Show desktop pet' : '唤出桌面宠物'}
+    hidden
+  >
+    <span class="pet-restore-dot" aria-hidden="true"></span>
+    <span data-pet-i18n="restore">{en ? 'Show Pet' : '唤出宠物'}</span>
+  </button>
+</aside>
+
+<script>
+  import '../scripts/desktop-pet';
+</script>
