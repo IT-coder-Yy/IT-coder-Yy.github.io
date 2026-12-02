@@ -8,6 +8,7 @@ interface Props {
 }
 
 import '../styles/tokens.css';
+import DesktopPet from './DesktopPet.astro';
 import MusicPlayer from './MusicPlayer.astro';
 import { sitePath } from '../lib/paths';
 
@@ -238,6 +239,7 @@ const githubUrl = 'https://github.com/IT-coder-Yy';
 </header>
 
 <MusicPlayer locale={locale} />
+<DesktopPet locale={locale} />
 
 <script>
   import { onPageLoad } from '../lib/page-lifecycle';
