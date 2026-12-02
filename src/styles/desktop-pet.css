@@ -1,0 +1,317 @@
+/* ==========================================================================
+   Desktop Pet Widget — Light/Dark Theme Tokens & Responsive Right-Corner Dock
+   ========================================================================== */
+
+.desktop-pet {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  font-family: var(--font-sans);
+  color: var(--ink);
+}
+
+.desktop-pet *,
+.desktop-pet *::before,
+.desktop-pet *::after {
+  box-sizing: border-box;
+}
+
+.desktop-pet[hidden],
+.desktop-pet [hidden] {
+  display: none !important;
+}
+
+.desktop-pet :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Draggable Pet Container */
+.pet-dock {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: var(--pet-width, 292px);
+  height: var(--pet-height, 438px);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: left, top;
+}
+
+.pet-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  appearance: none;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.desktop-pet.is-dragging .pet-stage {
+  cursor: grabbing;
+}
+
+.pet-media {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pet-media canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+}
+
+.pet-status {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 12px);
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ink-secondary);
+  font-size: 11px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: var(--shadow-card-sm);
+  pointer-events: none;
+}
+
+/* Custom Context / Long-Press Menu */
+.pet-menu {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: min(296px, calc(100vw - 24px));
+  max-height: min(420px, calc(100dvh - 24px));
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-card-md);
+  pointer-events: auto;
+  overflow: hidden;
+  animation: pet-menu-in 160ms var(--ease);
+}
+
+.pet-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 12px 9px;
+  border-bottom: 1px dashed var(--line);
+  flex: none;
+}
+
+.pet-menu-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.pet-menu-current {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-subtle);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pet-menu-quick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line-subtle);
+  background: var(--bg);
+  flex: none;
+}
+
+.pet-quick-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 6px 6px;
+  font: 600 12px/1.25 var(--font-sans);
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.pet-quick-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-subtle);
+}
+
+.pet-quick-btn-muted {
+  color: var(--muted);
+}
+
+.pet-quick-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pet-menu-body {
+  padding: 8px 10px 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+}
+
+.pet-menu-group-title {
+  margin: 0 0 5px 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.pet-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.pet-action-btn {
+  appearance: none;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 6px 8px;
+  font: 500 12px/1.3 var(--font-sans);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease;
+}
+
+.pet-action-btn:hover {
+  background: var(--bg-deep);
+  color: var(--ink);
+}
+
+.pet-action-btn[aria-checked='true'] {
+  background: var(--accent-subtle);
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Minimized Restore Pill (Bottom-Right) */
+.pet-restore {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-card-md);
+  font: 600 13px/1 var(--font-sans);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 160ms var(--ease), border-color 160ms ease, color 160ms ease;
+}
+
+.pet-restore:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.pet-restore-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+@keyframes pet-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .pet-restore {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 560px) {
+  .pet-restore {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-menu {
+    animation: none;
+  }
+  .pet-restore {
+    transition: none;
+  }
+}
